@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+/* Change the accent colour here: once for dark, once for light. */
+:root {
+  color-scheme: dark;
+  --bg: #0c1213;
+  --surface: #131b1d;
+  --line: #263336;
+  --text: #e8eeee;
+  --muted: #9fb0b2;
+  --accent: #2dd4bf;
+  --on-accent: #06201d;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f8faf9;
+  --surface: #ffffff;
+  --line: #d5dedd;
+  --text: #142021;
+  --muted: #4d5f61;
+  --accent: #0f766e;
+  --on-accent: #ffffff;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--bg); color: var(--text); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { text-wrap: balance; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}

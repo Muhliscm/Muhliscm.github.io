@@ -1,0 +1,15 @@
+---
+import Section from './Section.astro';
+import { contact } from '../data/portfolio';
+---
+<Section id="contact" title="Contact">
+  <a href={`mailto:${contact.email}`} class="text-2xl font-semibold break-words text-accent underline-offset-4 hover:underline sm:text-4xl">{contact.email}</a>
+  <dl class="mt-8 space-y-3">
+    {contact.links.map((l) => (
+      <div class="flex flex-wrap gap-x-4">
+        <dt class="w-20 text-muted">{l.label}</dt>
+        <dd><a href={l.href} target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 hover:text-accent">{l.text}</a></dd>
+      </div>
+    ))}
+  </dl>
+</Section>
